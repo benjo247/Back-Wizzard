@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	html {
+		font-feature-settings: 'ss01', 'ss02', 'cv11';
+	}
+
+	/* Fraunces variable opsz – nutzt optische Größen für besseres Rendering */
+	.font-display {
+		font-family: 'Fraunces', ui-serif, Georgia, serif;
+		font-variation-settings: 'opsz' 96, 'SOFT' 50, 'WONK' 0;
+		letter-spacing: -0.02em;
+	}
+
+	::selection {
+		background-color: theme('colors.ember.500');
+		color: theme('colors.parchment.50');
+	}
+}
+
+@layer components {
+	/* Sanftes "papierne" Texturgefühl ohne Bild-Asset */
+	.bg-paper {
+		background-color: theme('colors.parchment.100');
+		background-image:
+			radial-gradient(at 20% 0%, rgba(160, 67, 42, 0.04) 0, transparent 50%),
+			radial-gradient(at 80% 100%, rgba(42, 29, 16, 0.05) 0, transparent 50%);
+	}
+
+	.divider-rule {
+		height: 1px;
+		background-image: linear-gradient(
+			to right,
+			transparent,
+			theme('colors.crust.300') 30%,
+			theme('colors.crust.300') 70%,
+			transparent
+		);
+	}
+}
